@@ -1,0 +1,17 @@
+node_modules/
+**/node_modules/
+frontend/dist/
+backend/dist/
+dist/
+.env
+.env.*
+!.env.example
+backend/data/
+data/db.json
+data/admin-access.txt
+*.sqlite
+*.sqlite-journal
+
+*.tsbuildinfo
+backend/**/data/admin-access.txt
+backend/**/data/db.json

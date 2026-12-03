@@ -1,0 +1,70 @@
+/* Additional narrow-screen safeguards */
+html,
+body,
+#root {
+  max-width: 100%;
+  min-width: 320px;
+  overflow-x: clip;
+}
+img,
+svg {
+  max-width: 100%;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+@media (max-width: 500px) {
+  .service-heading .title {
+    overflow-wrap: anywhere;
+  }
+  .tabs {
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .fields label {
+    min-width: 0;
+  }
+  .fields input,
+  .fields select {
+    min-width: 0;
+  }
+  .hours span {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .hero-bottom > small {
+    text-align: right;
+  }
+  .question button {
+    grid-template-columns: 24px minmax(0, 1fr) 20px;
+  }
+  .certs {
+    justify-items: center;
+  }
+  .cert-wrap {
+    width: 100%;
+    max-width: 320px;
+  }
+}
+@media (max-width: 370px) {
+  .header .logo {
+    font-size: 24px;
+  }
+  .book {
+    font-size: 10px;
+  }
+  .scene h1 {
+    font-size: 17vw;
+  }
+  .slogan h2 {
+    font-size: 9vw;
+  }
+  .service-card h3 {
+    font-size: 25px;
+  }
+}

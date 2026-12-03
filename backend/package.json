@@ -1,0 +1,27 @@
+{
+  "name": "@emal/backend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "db:setup": "tsx src/server.ts --setup",
+    "admin:setup": "tsx src/server.ts --admin-setup",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.0.2",
+    "@fastify/cors": "^10.0.2",
+    "@fastify/rate-limit": "^10.2.1",
+    "@prisma/adapter-better-sqlite3": "7.10.1",
+    "dotenv": "^16.4.7",
+    "fastify": "5.12.8",
+    "prisma": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "better-sqlite3": "^11.8.1"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "5.9.3"
+  }
+}

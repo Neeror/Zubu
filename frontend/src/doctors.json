@@ -1,0 +1,36 @@
+{
+  "items": [
+    {
+      "id": "sokolova",
+      "firstName": "Анна",
+      "lastName": "Соколова",
+      "specialty": "Стоматолог-терапевт",
+      "experience": 12,
+      "note": "Лікування зубів и эстетическая реставрация"
+    },
+    {
+      "id": "belov",
+      "firstName": "Максим",
+      "lastName": "Белов",
+      "specialty": "Хірург-имплантолог",
+      "experience": 15,
+      "note": "Імплантація и хирургическая стоматология"
+    },
+    {
+      "id": "morozova",
+      "firstName": "Олена",
+      "lastName": "Морозова",
+      "specialty": "Стоматолог-ортодонт",
+      "experience": 9,
+      "note": "Коррекция прикуса, брекеты и элайнеры"
+    },
+    {
+      "id": "volkov",
+      "firstName": "Дмитро",
+      "lastName": "Волков",
+      "specialty": "Стоматолог-ортопед",
+      "experience": 11,
+      "note": "Коронки, виниры и протезирование"
+    }
+  ]
+}
