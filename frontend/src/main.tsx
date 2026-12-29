@@ -111,7 +111,7 @@ function Hero() {
               style={{
                 left: `${x}%`,
                 top: `${y}%`,
-                width: `min(${w}vw,500px)`,
+                width: `min(${w}vw,500px,calc(${w} * var(--object-svh, 100svh)))`,
                 opacity: op * (1 - Math.max(0, Math.min(1, (p - 0.45) / 0.35))),
                 transform: `translate(-50%,-50%) translate(${(x < 50 ? -1 : 1) * p * 130}vw,${p * 75}vh) scale(${1 + p * 3.5}) rotate(${rot + p * 12}deg)`,
               }}
@@ -120,7 +120,7 @@ function Hero() {
         </div>
         <h1
           style={{
-            transform: `translateY(calc(-50% - ${p * 30}svh)) scale(${1 - p * 0.34})`,
+            transform: `translateY(calc(-50% - ${p} * var(--hero-lift, 30svh))) scale(${1 - p * 0.34})`,
           }}
         >
           ЕМАЛЬ
@@ -146,7 +146,7 @@ function Hero() {
             </a>
           </p>
         </div>
-        <div className="hero-bottom wrap">
+        <div className={"hero-bottom wrap" + (p < 0.45 ? " on-dark" : "")}>
           <a href="#services">
             <span>
               <ArrowDown size={18} />
@@ -236,7 +236,7 @@ function Wheel({
               key={s.id}
               className={i === index ? "wheel-option active" : "wheel-option"}
               style={{
-                transform: `translate3d(${-Math.abs(offset) * 28}px,${offset * 92}px,0) rotate(${offset * 4}deg)`,
+                transform: `translate3d(calc(var(--option-shift) * ${-Math.abs(offset)}),calc(var(--option-step) * ${offset}),0) rotate(${offset * 4}deg)`,
                 opacity:
                   Math.abs(offset) > 2 ? 0 : Math.abs(offset) === 2 ? 0.38 : 1,
                 visibility: Math.abs(offset) > 2 ? "hidden" : "visible",
@@ -633,7 +633,11 @@ function Doctors() {
 function Map() {
   return (
     <div className="map">
-      <svg viewBox="0 0 700 520" aria-label="Схема-заглушка">
+      <svg
+        viewBox="0 0 700 520"
+        preserveAspectRatio="xMidYMid slice"
+        aria-label="Схема-заглушка"
+      >
         <rect width="700" height="520" fill="#E4E6E7" />
         <path
           d="M-20 110L720 250M40 540L440-20M510-20L290 540"
@@ -669,7 +673,7 @@ function Map() {
         <text x="530" y="110" transform="rotate(10 530 110)">
           вул. Усачівська
         </text>
-        <text x="470" y="380">
+        <text x="470" y="400">
           Сквер
         </text>
       </svg>

@@ -43,13 +43,6 @@ select {
   .question button {
     grid-template-columns: 24px minmax(0, 1fr) 20px;
   }
-  .certs {
-    justify-items: center;
-  }
-  .cert-wrap {
-    width: 100%;
-    max-width: 320px;
-  }
 }
 @media (max-width: 370px) {
   .header .logo {
@@ -61,10 +54,80 @@ select {
   .scene h1 {
     font-size: 17vw;
   }
-  .slogan h2 {
-    font-size: 9vw;
+  .title,
+  .service-heading .title {
+    font-size: 38px;
   }
   .service-card h3 {
     font-size: 25px;
+  }
+}
+/* 16px keeps iOS Safari from zooming the page when a field gets focus */
+@media (max-width: 1100px) {
+  .fields input,
+  .fields select {
+    font-size: 16px;
+  }
+  .fields input[type="date"] {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .fields input::-webkit-date-and-time-value {
+    text-align: left;
+  }
+}
+/* Phones held sideways: fit the whole hero into the short screen */
+@media (orientation: landscape) and (max-height: 560px) {
+  .scene {
+    min-height: 100svh;
+    --hero-lift: 20svh;
+    --object-svh: 1.5svh;
+  }
+  .header {
+    height: 64px;
+  }
+  .scene h1 {
+    font-size: min(18vw, 32svh);
+  }
+  .slogan {
+    top: 45%;
+  }
+  .slogan h2 {
+    font-size: min(5.5vw, 9svh);
+  }
+  .slogan p {
+    margin-top: 14px;
+  }
+  .slogan p a {
+    width: 40px;
+    height: 40px;
+  }
+  .hero-bottom {
+    bottom: 14px;
+  }
+}
+/* Keep the whole district plan visible, with readable labels */
+@media (max-width: 1100px) {
+  .map {
+    min-height: 0;
+    aspect-ratio: 700 / 520;
+    align-self: start;
+  }
+  .map svg {
+    min-height: 0;
+    font-size: 20px;
+  }
+  .map-pin {
+    top: 32%;
+  }
+  .map-label {
+    padding: 6px 12px;
+  }
+}
+@media (max-width: 500px) {
+  .map-pin {
+    width: 48px;
+    height: 48px;
+    font-size: 20px;
   }
 }

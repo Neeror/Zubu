@@ -129,6 +129,8 @@ a:focus-visible,
   padding: 12px;
 }
 .logo {
+  display: inline-block;
+  line-height: 1;
   font-size: 28px;
   font-weight: 800;
   letter-spacing: -2px;
@@ -142,6 +144,7 @@ a:focus-visible,
   position: absolute;
   right: -11px;
   top: 0;
+  line-height: 1;
 }
 .hero {
   height: 200svh;
@@ -269,7 +272,7 @@ a:focus-visible,
   transition: opacity 0.15s;
 }
 .slogan h2 {
-  font-size: 10vw;
+  font-size: 9vw;
   line-height: 1.12;
   letter-spacing: -0.055em;
   font-weight: 500;
@@ -317,6 +320,13 @@ a:focus-visible,
     margin-top: 40px;
   }
 }
+.hero-bottom,
+.hero-bottom a {
+  transition: color 0.3s;
+}
+.hero-bottom a span {
+  transition: border-color 0.3s;
+}
 .hero-bottom {
   position: absolute;
   bottom: 28px;
@@ -345,6 +355,14 @@ a:focus-visible,
 }
 .hero-bottom > small {
   font-size: 10px;
+}
+/* The backdrop is still dark at the start of the scroll. */
+.hero-bottom.on-dark,
+.hero-bottom.on-dark a {
+  color: #f1f1f1;
+}
+.hero-bottom.on-dark a span {
+  border-color: #f1f1f1;
 }
 .progress {
   height: 2px;
@@ -416,12 +434,18 @@ a:focus-visible,
   grid-template-columns: 1fr;
 }
 .wheel {
-  height: 340px;
+  height: 412px;
   position: relative;
   overflow: hidden;
+  container-type: inline-size;
   --wheel-size: 480px;
-  --wheel-edge: 100px;
-  --list-left: 112px;
+  --wheel-edge-max: 100px;
+  /* The dial gives way to the longest service name when the column is narrow. */
+  --wheel-edge: clamp(64px, calc(100cqw - 292px), var(--wheel-edge-max));
+  --list-left: calc(var(--wheel-edge) + 20px);
+  --wheel-center: 160px;
+  --option-step: 68px;
+  --option-shift: 20px;
   touch-action: pan-y;
 }
 .dial {
@@ -430,7 +454,7 @@ a:focus-visible,
   border: 1px solid #ccc;
   border-radius: 50%;
   position: absolute;
-  top: 50%;
+  top: var(--wheel-center);
   left: calc(var(--wheel-edge) - var(--wheel-size));
   translate: 0 -50%;
   transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -457,7 +481,8 @@ a:focus-visible,
 .wheel:after {
   content: "";
   position: absolute;
-  top: 45%;
+  top: var(--wheel-center);
+  translate: 0 -50%;
   left: calc(var(--wheel-edge) - 5px);
   width: 10px;
   height: 10px;
@@ -469,7 +494,7 @@ a:focus-visible,
 .wheel-list {
   position: absolute;
   left: var(--list-left);
-  top: 50%;
+  top: var(--wheel-center);
   width: calc(100% - var(--list-left));
   height: 0;
 }
@@ -477,6 +502,7 @@ a:focus-visible,
   position: absolute;
   top: 0;
   left: 0;
+  translate: 0 -50%;
   border: 0;
   background: transparent;
   display: flex;
@@ -490,24 +516,28 @@ a:focus-visible,
     opacity 700ms;
 }
 .wheel-option.active {
-  font-size: 22px;
+  font-size: clamp(15px, calc((100cqw - var(--list-left) - 34px) / 10.9), 22px);
   color: #010101;
   font-weight: 500;
 }
 .wheel-option svg {
+  flex: none;
   color: #2d9ffd;
 }
 .wheel-controls {
   position: absolute;
-  bottom: 14px;
-  left: 24px;
+  bottom: 40px;
+  left: var(--list-left);
   display: flex;
   align-items: center;
   gap: 12px;
 }
 .wheel-controls button {
-  height: 40px;
-  width: 40px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  height: 44px;
+  width: 44px;
   border: 1px solid #ccc;
   border-radius: 50%;
   background: transparent;
@@ -517,8 +547,8 @@ a:focus-visible,
 }
 .wheel-hint {
   position: absolute;
-  bottom: 28px;
-  right: 18px;
+  bottom: 14px;
+  left: var(--list-left);
   color: #626262;
   font-size: 10px;
 }
@@ -536,8 +566,9 @@ a:focus-visible,
   isolation: isolate;
   position: relative;
   display: grid;
+  grid-template-rows: minmax(0, 1fr);
   place-items: center;
-  margin-bottom: 20px;
+  margin-bottom: 36px;
 }
 .service-image img {
   max-width: min(360px, 90%);
@@ -549,7 +580,7 @@ a:focus-visible,
 .service-image small {
   position: absolute;
   right: 8px;
-  bottom: 8px;
+  bottom: -14px;
   font-size: 9px;
 }
 .corner {
@@ -620,17 +651,22 @@ a:focus-visible,
     flex-wrap: wrap;
   }
   .catalog {
-    grid-template-columns: 46% 54%;
+    grid-template-columns: 46% minmax(0, 1fr);
     min-height: 640px;
   }
   .wheel {
     height: 640px;
     --wheel-size: 620px;
-    --wheel-edge: 120px;
-    --list-left: 140px;
+    --wheel-edge-max: 280px;
+    --wheel-center: 50%;
+    --option-step: 92px;
+    --option-shift: 28px;
   }
-  .wheel:after {
-    top: 50%;
+  .wheel-controls {
+    bottom: 58px;
+  }
+  .wheel-hint {
+    bottom: 30px;
   }
   .service-card {
     border-top: 0;
@@ -641,19 +677,9 @@ a:focus-visible,
     height: 280px;
   }
 }
-@media (min-width: 901px) {
-  .wheel {
-    --wheel-edge: 200px;
-    --list-left: 212px;
-  }
-}
 @media (min-width: 1101px) {
   .catalog {
     grid-template-columns: 1fr 1fr;
-  }
-  .wheel {
-    --wheel-edge: 280px;
-    --list-left: 300px;
   }
   .service-card {
     padding-left: 48px;
@@ -662,12 +688,16 @@ a:focus-visible,
 }
 @media (min-width: 1600px) {
   .wheel {
-    --wheel-edge: 360px;
-    --list-left: 380px;
+    --wheel-edge-max: 360px;
   }
-  #services {
+  .section,
+  .footer,
+  .appointment-info {
     padding-left: max(48px, calc((100vw - 1504px) / 2));
     padding-right: max(48px, calc((100vw - 1504px) / 2));
+  }
+  .appointment-info {
+    padding-right: 48px;
   }
 }
 @media (min-width: 701px) {
@@ -702,14 +732,6 @@ a:focus-visible,
   }
   .book {
     font-size: 11px;
-  }
-  .wheel-option.active {
-    font-size: 18px;
-  }
-  .wheel-hint {
-    right: 8px;
-    max-width: 145px;
-    text-align: right;
   }
   .question button strong {
     font-size: 12px;
@@ -764,10 +786,12 @@ a:focus-visible,
   font-size: 12px;
 }
 .lead {
+  margin: 0 0 24px;
   font-size: 18px;
   line-height: 1.7;
 }
 .muted-light {
+  margin: 0 0 36px;
   font-size: 14px;
   line-height: 1.9;
   color: #ffffff99;
@@ -813,10 +837,13 @@ a:focus-visible,
 .certs {
   max-width: 1200px;
   display: grid;
+  justify-items: center;
   gap: 28px;
   margin: 40px auto 0;
 }
 .cert-wrap {
+  width: 100%;
+  max-width: 320px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -927,6 +954,7 @@ a:focus-visible,
   gap: 40px;
 }
 .address {
+  margin: 0 0 28px;
   font-size: 21px;
   line-height: 1.6;
 }
@@ -945,6 +973,9 @@ a:focus-visible,
 }
 .hours strong {
   font-weight: 500;
+}
+.location .line-link {
+  margin-top: 28px;
 }
 .location > div:first-child > small {
   display: block;
@@ -1002,7 +1033,7 @@ a:focus-visible,
 }
 .appointment {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
 }
 .appointment-info,
 .form-side {
@@ -1045,6 +1076,7 @@ a:focus-visible,
   margin: 0;
 }
 .form-side form > p {
+  margin: 8px 0 0;
   font-size: 12px;
   color: #626262;
 }
@@ -1227,15 +1259,19 @@ a:focus-visible,
 .footer nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px 22px;
+  gap: 0 22px;
 }
 .footer nav a,
-.footer-top > a {
+.footer-top > a:not(.logo) {
   font-size: 11px;
   color: #f1f1f1;
   text-decoration: none;
 }
-.footer-top > a {
+.footer nav a,
+.footer-top > a:not(.logo) {
+  padding: 10px 0;
+}
+.footer-top > a:not(.logo) {
   display: flex;
   gap: 8px;
   align-items: center;
